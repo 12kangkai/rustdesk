@@ -22,6 +22,7 @@ import 'package:bot_toast/bot_toast.dart';
 
 import '../../common/widgets/dialog.dart';
 import '../../models/platform_model.dart';
+import '../../utils/window_layout_poc.dart';
 
 class _MenuTheme {
   static const Color blueColor = MyTheme.button;
@@ -422,6 +423,9 @@ class _ConnectionTabPageState extends State<ConnectionTabPage> {
       RemoteCountState.find().value = tabController.length;
 
   Future<dynamic> _remoteMethodHandler(call, fromWindowId) async {
+    if (windowLayoutPocEnabled && isWindows && call.method == windowLayoutPocMethod) {
+      return handleWindowLayoutPoc(call.arguments, windowId(), tabController);
+    }
     debugPrint(
         "[Remote Page] call ${call.method} with args ${call.arguments} from window $fromWindowId");
 
